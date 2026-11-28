@@ -1,0 +1,53 @@
+// car rules
+
+//------------------------------------------------------
+rule "System started file car rule"
+	when
+		System started
+	then
+		logInfo("Logger", "System started has triggered in car.rules")
+end
+//------------------------------------------------------
+
+
+rule "location change"
+when 
+        Item Car01_Latitude received update or
+        Item Car01_Longitude received update
+then
+    //val telegramAction = getActions("telegram","telegram:telegramBot:mybot")
+    //var String carPosition
+    //telegramAction.sendTelegram(Car01_Latitude.state.toString() +","+ Car01_Longitude.state.toString())
+
+    if( (Car01_Latitude.state != NULL) && (Car01_Longitude.state != NULL) ) {
+        sendCommand(Car01_Location, new PointType(Car01_Latitude.state.toString() +","+ Car01_Longitude.state.toString()))
+        //carPosition = String::format("Car Position: %s", Car01_Location.state.toString())
+        //telegramAction.sendTelegram(carPosition)
+    }
+end
+
+rule "Carging"
+when
+	Item Car01_battery_level changed or
+	Item Car01_charging_state changed or
+	Item Car01_connector_state changed
+then
+	var Number level = (Car01_battery_level.state as Number).floatValue()
+	var String text  = String::format("Auto Batterie bei %.0f%%", level )
+
+    if ( Car01_connector_state.state == 'connected' && M_OliverMode.state == "Anwesend") {
+	    Echo_Living_Room_TTS.sendCommand(text)
+    }
+
+end
+
+rule "Carging2"
+when
+	Time cron "0 0/5 * 1/1 * ? *"
+then
+    //logInfo("Logger", "Rule Chargin2 triggered.")
+    if( Car01_charging_state.state == "ready_for_charging" && M_OliverMode.state == "Anwesend") {
+        Echo_Living_Room_TTS.sendCommand("Auto ist fertig geladen.")
+    }
+end
+

@@ -13,7 +13,7 @@
             {
                 "type": "mqtt",
                 "config": {
-                    "broker": "192.168.1.31",
+                    "broker": "my_mqtt_broker",
                     "username": "mqtt_user",
                     "password": "mqtt_password"
                 }
