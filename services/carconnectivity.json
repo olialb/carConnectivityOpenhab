@@ -1,0 +1,23 @@
+{
+    "carConnectivity": {
+        "connectors": [
+            {
+                "type": "skoda",
+                "config": {
+                    "api_key": "my_api_key",
+                    "vins": ["my_vin"]
+                }
+            }
+        ],
+        "plugins": [
+            {
+                "type": "mqtt",
+                "config": {
+                    "broker": "192.168.1.31",
+                    "username": "mqtt_user",
+                    "password": "mqtt_password"
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,30 @@
+#
+# This file is part of the nspanelMqttBridge distribution (https://github.com/olialb/carConnectivityOpenhab).
+# Copyright (c) 2026 Oliver Albold.
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, version 3.
+#
+# This file is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+# General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <http://www.gnu.org/licenses/>.
+#
+[Unit]
+Description=CarConnectivity
+After=network.target
+
+[Service]
+Type=idle
+Restart=on-failure
+User=openhabian
+Environment=PYTHONPATH=/home/openhabian/CarConnectivity
+WorkingDirectory=/home/openhabian/CarConnectivity
+ExecStart=/home/openhabian/CarConnectivity/venv/bin/carconnectivity /etc/openhab/services/carconnectivity.json
+
+[Install]
+WantedBy=multi-user.target

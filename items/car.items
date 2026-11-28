@@ -1,0 +1,44 @@
+// base topics
+String Car01_State "State [%s]" { channel="mqtt:topic:mosquitto:Car01:state" }
+Number Car01_OdoMeter "Odo [%.1f km]" {channel="mqtt:topic:mosquitto:Car01:odo"}
+String Car01_Vin "VIN [%s]" {channel="mqtt:topic:mosquitto:Car01:vin"}
+String Car01_Manufacturer "Hersteller [%s]" {channel="mqtt:topic:mosquitto:Car01:manufacturer"}
+String Car01_Name "Name [%s]" {channel="mqtt:topic:mosquitto:Car01:name"}
+String Car01_Type "Typ [%s]" {channel="mqtt:topic:mosquitto:Car01:type"}
+// drives topics
+Number Car01_Total_range "Reichweite [%.1f km]" {channel="mqtt:topic:mosquitto:Car01:total_range"}
+Number Car01_battery_level "Batterie Level [%.0f %%]" {channel="mqtt:topic:mosquitto:Car01:battery_level"}
+Number Car01_range_full "Reichweite voll [%.1f km]" {channel="mqtt:topic:mosquitto:Car01:range_full"}
+// doors topics
+Contact Car01_doors_state "Türen [%s]" {channel="mqtt:topic:mosquitto:Car01:doors_state"}
+Contact Car01_doors_lock "Schlösser [%s]" {channel="mqtt:topic:mosquitto:Car01:doors_lock"}
+Contact Car01_trunk_state "Kofferraum [%s]" {channel="mqtt:topic:mosquitto:Car01:trunk_state"}
+Contact Car01_bonnet_state "Motorhaube [%s]" {channel="mqtt:topic:mosquitto:Car01:bonnet_state"}
+// windows topics
+Contact Car01_windows_state "Fenster [%s]" {channel="mqtt:topic:mosquitto:Car01:windows_state"}
+//lights topics
+Switch Car01_lights "Licht [%s]" {channel="mqtt:topic:mosquitto:Car01:lights"}
+// position topics
+Number Car01_Longitude  "Position Longitude [%f]" { channel="mqtt:topic:mosquitto:Car01:longitude" }
+Number Car01_Latitude  "Position Latitude [%f]" { channel="mqtt:topic:mosquitto:Car01:latitude" }
+Location Car01_Location "Car Location"
+String Car01_Possition_type "Position type [%s]" {channel="mqtt:topic:mosquitto:Car01:position_type"}
+String Car01_Position "Position [%s]" {channel="mqtt:topic:mosquitto:Car01:position"}
+//Address topics
+String Car01_Street "Straße [%s]" {channel="mqtt:topic:mosquitto:Car01:street"}
+String Car01_House_number "Hausnummer [%s]" {channel="mqtt:topic:mosquitto:Car01:house_number"}
+String Car01_City "Stadt [%s]" {channel="mqtt:topic:mosquitto:Car01:city"}
+String Car01_Postal_code "Postleitzahl [%s]" {channel="mqtt:topic:mosquitto:Car01:postal_code"}
+String Car01_Country "Land [%s]" {channel="mqtt:topic:mosquitto:Car01:country"}
+// charging topics
+String Car01_charging_state "Chargimg state [%s]" { channel="mqtt:topic:mosquitto:Car01:charging_state" }
+String Car01_connector_state "Connector state [%s]" { channel="mqtt:topic:mosquitto:Car01:connector_state" }
+String Car01_connector_lock "Connector locked [%s]" { channel="mqtt:topic:mosquitto:Car01:connector_lock" }
+Number Car01_power "External power [%.1f W]" { channel="mqtt:topic:mosquitto:Car01:power" }
+// climatization topics
+String Car01_clima_state "Climatization state [%s]" { channel="mqtt:topic:mosquitto:Car01:clima_state" }
+Number Car01_clima_temp "Climatization target temp. [%.1f °C]" { channel="mqtt:topic:mosquitto:Car01:clima_temp" }
+// window heating topics
+Switch Car01_window_heating "Window heating [%s]" { channel="mqtt:topic:mosquitto:Car01:window_heating" }
+Switch Car01_window_heat_front "Window heating front [%s]" { channel="mqtt:topic:mosquitto:Car01:window_heat_front" }
+Switch Car01_window_heat_rear "Window heating rear [%s]" { channel="mqtt:topic:mosquitto:Car01:window_heat_rear" }
